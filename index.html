@@ -190,8 +190,10 @@ main{padding-bottom:24px}
 <div class="sbar" id="sbar" hidden><div><input id="q" type="search" autocomplete="off" placeholder="Искать по названию, автору, жанру, эпохе"><div id="sr"></div></div></div>
 <div class="deco" id="dc" aria-hidden="true"></div>
 <main id="app"></main>
+<script src="config.js"></script>
 <script>
-const CONFIG={url:'https://kmfybqsfbjxhowlsydyq.supabase.co/rest/v1/',key:'sb_publishable_viWdLTPC20I3WtKD2LVQNw_Za-W0suv'};
+/* Настройки Supabase лежат в отдельном файле config.js (адрес проекта и публичный ключ). */
+const CONFIG=Object.assign({url:'',key:''},window.SITE_CONFIG||{});CONFIG.url=String(CONFIG.url).trim();CONFIG.key=String(CONFIG.key).trim();
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const B=[];
 const DEMO_RAW=[
@@ -278,7 +280,7 @@ const HERO=`<section class="hero"><div><h1>Открой<br>новую книгу
 const META=b=>{const p=[];if(b.r!=null)p.push(`<span style="color:#e8a33d">★</span> ${b.r}${b.n!=null?' ('+b.n.toLocaleString('ru-RU')+' оценок)':''}`);if(b.y)p.push(b.y);return p.length?`<div style="color:var(--mu);font-size:13px">${p.join(' · ')}</div>`:''};
 const sh2=(t,L)=>L.length?`<section><div class="sh"><h2>${t}</h2><a href="#catalog">Все</a></div><div class="shelf">${L.map(card).join('')}</div></section>`:'';
 let demo=false;
-const BASE=()=>CONFIG.url.replace(/\/+$/,''),HD=x=>{const h={apikey:CONFIG.key,...x};if(CONFIG.key.startsWith('eyJ'))h.Authorization='Bearer '+CONFIG.key;return h};
+const BASE=()=>CONFIG.url.replace(/\/+$/,'').replace(/\/rest\/v1$/,''),HD=x=>{const h={apikey:CONFIG.key,...x};if(CONFIG.key.startsWith('eyJ'))h.Authorization='Bearer '+CONFIG.key;return h};
 V.home=()=>{const nw=[...B].sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,9),fe=B.filter(b=>b.f),rec=(fe.length>=3?fe:[...B].sort((a,b)=>(b.r||0)-(a.r||0))).slice(0,9),po=[...B].sort((a,b)=>(b.n||0)-(a.n||0)).slice(0,9);
  return HERO+(demo?'<p class="sub" style="font-size:13px">Сейчас показаны тестовые книги. Чтобы подключить свою базу, впишите адрес и ключ Supabase в начале файла.</p>':'')+(B.length?sh2('Новинки',nw)+sh2('Рекомендуемое',rec)+sh2('Популярное',po):'<p class="sub">Пока в библиотеке нет книг.</p>')};
 V.suggest=()=>`<h1 style="font-size:36px;font-weight:700">Предложить книгу</h1><p class="sub" style="max-width:560px">Расскажите нам о книге, которую стоит прочитать. Мы посмотрим предложение и добавим книгу в каталог.</p>
